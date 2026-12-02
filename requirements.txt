@@ -1,0 +1,8 @@
+streamlit
+google-genai
+supabase
+python-docx
+reportlab
+pydantic
+pytest
+python-dotenv
