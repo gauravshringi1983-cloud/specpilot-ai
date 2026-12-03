@@ -4,13 +4,22 @@ from datetime import datetime, timezone
 
 
 @st.cache_resource
+
 def get_supabase_client() -> Client:
-    """Create and return a Supabase client."""
+    """Create and return a Supabase client for the current user session."""
 
-    url = st.secrets["SUPABASE_URL"]
-    key = st.secrets["SUPABASE_KEY"]
+    if "supabase_client" not in st.session_state:
 
-    return create_client(url, key)
+        url = st.secrets["SUPABASE_URL"]
+        key = st.secrets["SUPABASE_KEY"]
+
+        st.session_state["supabase_client"] = create_client(
+            url,
+            key
+        )
+
+    return st.session_state["supabase_client"]
+
 
 
 def create_project(user_id, project_name, industry, description):
